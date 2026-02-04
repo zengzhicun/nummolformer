@@ -1,0 +1,76 @@
+run_name: "Pretrain"
+run_description: ""
+
+model:
+  type: 'NumMolFormer'
+  num_layers: 10
+  d: 768
+  n: 12
+  d_ff: 3072
+  dropout: 0.1
+  n_amplitudes: 200
+  num_beams: 5
+  max_length: 384
+  early_stopping: true
+  temperature: 0.0
+
+# Support Parameters
+optimizer:
+  # 使用的是AdamW
+  lr: 3e-4
+  weight_decay: 0.01
+scheduler:
+  type: "LinearWarmupCosineLRScheduler"
+  min_lr: 1e-5
+  max_lr: 3e-4
+  warmup_rate: 0.25
+  warmup_start_lr: 1e-5
+training:
+  epochs: 4
+  batch_size: 36
+  gradient_accumulation: 5
+  is_sweep: false
+
+  grad_clip: null
+  fp16: false
+
+  print_model: true
+  progress_show:
+    loss: false
+    loss_lm: false
+    loss_reg: false
+    accuracy: true
+  valid_begin_epoch: 1
+  valid_interval_epoch: 1
+  valid_begin_iter: 8000
+  valid_interval_iter: 2000
+
+  test_begin_epoch: 1
+  test_interval_epoch: 1
+  test_begin_iter: 10000
+  test_interval_iter: 5000
+
+  progress_every_n_epochs: 1
+  progress_every_n_batches: 5
+
+log:
+  to_file: true
+  folder: "./assert/"
+  level: "INFO"
+  rank_level: "WARNING"
+checkpoint:
+  enable: true
+  dir: "./assert/"
+  best_monitor:
+    accuracy: true
+  topk: 5
+  begin_epoch: 1
+  epoch_interval: 1
+  begin_batch: 10000
+  batch_interval: 5000
+wandb:
+  enable: false
+  proj_name: "NumMolFormer Pretrain"
+  offline: true
+  dir: "./assert"
+  tags: ["pretrain", "18M"]

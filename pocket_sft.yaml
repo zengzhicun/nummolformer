@@ -1,0 +1,79 @@
+run_name: "SFT"
+run_description: ""
+
+# Custom parameters
+model:
+  type: 'NumMolDecoderSFT'
+  num_layers: 10
+  d: 768
+  n: 12
+  d_ff: 3072
+  dropout: 0.1
+  n_amplitudes: 200
+  num_beams: 5
+  max_length: 384
+  early_stopping: true
+  temperature: 0.0
+
+# Support Parameters
+optimizer:
+  # 使用的是AdamW
+  lr: 2e-4
+  weight_decay: 0.01
+scheduler:
+  type: "LinearWarmupCosineLRScheduler"
+  min_lr: 1e-5
+  max_lr: 2e-4
+  warmup_rate: 0.2
+  warmup_start_lr: 1e-5
+training:
+  epochs: 10
+  batch_size: 28
+  gradient_accumulation: 1
+  is_sweep: false
+
+  grad_clip: null
+  fp16: false
+
+  print_model: false
+  progress_show:
+    loss: false
+    loss_lm: false
+    loss_reg: false
+    accuracy: true
+  load_from: '/path/to/your_weight'
+
+  valid_begin_epoch: 1
+  valid_interval_epoch: 1
+  valid_begin_iter: 400
+  valid_interval_iter: 100
+
+  test_begin_epoch: 1
+  test_interval_epoch: 1
+  test_begin_iter: 4000
+  test_interval_iter: 1000
+
+  progress_every_n_epochs: 1
+  progress_every_n_batches: 1
+
+log:
+  to_file: true
+  folder: "./assert"
+  level: "INFO"
+  rank_level: "WARNING"
+checkpoint:
+  enable: true
+  dir: "./assert"
+  best_monitor:
+    accuracy: true
+  topk: 5
+  begin_epoch: 1
+  epoch_interval: 1
+  begin_batch: 400
+  batch_interval: 100
+wandb:
+  enable: true
+  proj_name: "NumMolFormer Pocket SFT"
+  offline: true
+  dir: "./assert"
+  tags: ["sft", "100k"]

@@ -1,0 +1,64 @@
+run_name: "NumMolFormer_Frag27"
+run_description: ""
+
+model:
+  type: 'NumMolDecoderSFT'
+  num_layers: 10
+  d: 768
+  n: 12
+  d_ff: 3072
+  dropout: 0.1
+  n_amplitudes: 200
+  num_beams: 5
+  max_length: 384
+  early_stopping: true
+  temperature: 0.0
+  checkpoint: '/path/to/your_weight'
+
+optimizer:
+  lr: 3e-5
+  weight_decay: 0.01
+scheduler:
+  type: "LinearWarmupCosineLRScheduler"
+  min_lr: 2e-5
+  max_lr: 9e-5
+  warmup_rate: 0.15
+  warmup_start_lr: 2e-5
+training:
+  epochs: 20
+  batch_size: 42
+  is_sweep: false
+  gradient_accumulation: 10
+  print_model: true
+  fp16: true
+  progress_show:
+    loss: false
+    loss_lm: false
+    loss_reg: false
+    accuracy: true
+  valid_every_n_epochs: 1
+  valid_every_n_batches: 100
+  test_every_n_epochs: 1
+#  test_every_n_batches: 2000
+  progress_every_n_epochs: 1
+  progress_every_n_batches: 10
+  ds_config: null
+
+log:
+  log_level: "INFO"
+  to_file: true
+  folder: "./assert/"
+checkpoint:
+  pt_save: true
+  pt_save_dir: "./assert/"
+  pt_save_n_epochs: 1
+  pt_save_n_batches: 1900
+  pt_best_monitor:
+    counts_mse: false
+  pt_topk: 5
+wandb:
+  wandb_enable: true
+  wandb_project_name: "NumMolFormer"
+  wandb_offline: true
+  wandb_dir: "./assert"
+  wandb_tags: []
